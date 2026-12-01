@@ -31,7 +31,7 @@
     span3.textContent = '|'
     span3.style = 'visibility: hidden; width: 0'
     let img = document.createElement('img');
-    img.src = 'https://raw.little-train.com/a20583c81805fe64f7fa210851ce29754af9d25fd6aa5a3225a9557529602513.png'
+    img.src = '/assets/a20583c81805fe64f7fa210851ce29754af9d25fd6aa5a3225a9557529602513.png'
     // img.style = 'vertical-align: middle; width: 20px; height: 20px; margin-left: 5px'
     img.alt = 'police-icon'
     let span4 = document.createElement('span')

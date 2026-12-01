@@ -9,4 +9,4 @@ It is possible that the page you visited no longer exists due to content adjustm
 
 可能由于内容调整，您访问的页面不存在了。请尝试通过搜索功能或者站点地图找到您需要的内容。
 
-![404 Not Found](https://raw.little-train.com/3272cfa2c99d62e519cafe92a364bba6d8a8e5c0ef4f5f1ad33e19556e6593f6.svg)
+![404 Not Found](/assets/3272cfa2c99d62e519cafe92a364bba6d8a8e5c0ef4f5f1ad33e19556e6593f6.svg)
