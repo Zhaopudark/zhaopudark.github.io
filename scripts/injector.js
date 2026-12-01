@@ -45,9 +45,6 @@ hexo.extend.injector.register('head_begin', '<script async src="https://pagead2.
 // hexo.extend.injector.register('body_end', '<script src="/js/custom_butterfly_duration.js"></script>', 'default');
 
 
-// CSS 隐藏 liveRe 广告
-hexo.extend.injector.register('head_begin', '<link rel="stylesheet" href="/css/custom_any_theme_hide-livere-ads.css"></link>', 'default');
-
 // CSS 自定义图标颜色
 // hexo.extend.injector.register('head_begin', '<link rel="stylesheet" href="/css/custom_fluid_icon.css"></link>', 'default');
 
