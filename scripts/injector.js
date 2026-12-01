@@ -22,9 +22,6 @@ hexo.extend.injector.register('head_begin',`
 // 网站验证
 hexo.extend.injector.register('head_begin', '<meta name="google-site-verification" content="KMaXxrtGJ9Xt5cfCUVmMkw_yx9H-FbT1QTHRnFgbgs4" />', 'default');
 hexo.extend.injector.register('head_begin', '<meta name="msvalidate.01" content="583ECF6709822452DAE4B2FB14C2C186" />', 'default');
-hexo.extend.injector.register('head_begin', '<meta name="baidu-site-verification" content="codeva-fNj6vfIb7O" />', 'default');
-hexo.extend.injector.register('head_begin', '<meta name="sogou_site_verification" content="eX0jGNDgtW" />', 'default');
-hexo.extend.injector.register('head_begin', '<meta name="360-site-verification" content="8c1cafbcf1d9463041934de7f3a579e6" />', 'default');
 
 // 谷歌分析 https://analytics.google.com/analytics/web/#/a237937210p409837382/admin/streams/table/6248848966
 hexo.extend.injector.register('head_end',
@@ -43,9 +40,6 @@ hexo.extend.injector.register('head_end',
 //  插入谷歌广告 google adsense
 // https://www.google.com/adsense/new/u/0/pub-6860412394338824/myads/sites
 hexo.extend.injector.register('head_begin', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6860412394338824" crossorigin="anonymous"></script>', 'default');
-
-//  ICP 与 公安联网备案
-hexo.extend.injector.register('body_end', '<script src="/js/custom_butterfly_beian.js"></script>', 'default');
 
 // 本站安全运行周期  butterfly 主题已经支持
 // hexo.extend.injector.register('body_end', '<script src="/js/custom_butterfly_duration.js"></script>', 'default');

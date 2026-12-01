@@ -14,7 +14,7 @@
 - 任何新增的托管/部署目标（OSS、COS、Vercel、Netlify 等云存储或托管服务）均**不得**引入，workflow 只保留 Pages 构建与 `deploy-pages`。
 - 同理，**不得**依赖对象存储型图床/CDN 子域（历史遗留的 `raw.little-train.com` 即 OSS 图片桶，已废弃）。文章与页面图片一律使用仓库内 `source/assets/`（站内相对路径 `/assets/<hash>.<ext>`）。
 - 自有域名 `little-train.com` 继续保留，但解析目标为 GitHub Pages（DNS CNAME/A@ 指向 Pages），由 `source/CNAME` 声明，不再指向 OSS。
-- 涉及"中国大陆托管"的产物（OSS 同步脚本、ICP/公安备案展示等随存储退役可酌情移除）不应再作为默认假设。
+- 涉及"中国大陆托管"的产物已随存储退役一并移除：OSS 工作流、ICP/公安备案页脚（`custom_butterfly_beian.js`）、百度/搜狗/360 站点验证、`push_baidu_seo.py`。**不得重新引入**。
 
 ## 常用命令
 
@@ -38,11 +38,11 @@ npx hexo new "文章标题"    # 新建文章（使用 scaffolds/post.md 模板�
 │   └── dependabot.yml
 ├── scaffolds/                   # post/page/draft 新建模板
 ├── scripts/injector.js          # hexo.extend.injector：注入自定义 JS/CSS、
-│                                #   5 大搜索引擎验证、GA、AdSense、ICP/公安备案
+│                                #   Google/Bing 站点验证、GA、AdSense
 ├── python/                      # 辅助脚本（conda 环境内运行）
 │   ├── pandoc_md2md_filter.py   #   外部笔记 → 文章 Markdown 转换（含 abbrlink 生成）
 │   ├── sitemaps.py              #   生成 sitemap（配合 source/_data/sitemap*）
-│   └── push_{google,bing,baidu}_seo.py  # 发布后 SEO 主动推送
+│   └── push_{google,bing}_seo.py        # 发布后 SEO 主动推送
 ├── etc/                         # environment.yml / requirements.txt（Python 依赖）
 ├── themes/                      # 仅 .gitkeep 占位——主题不在这里！
 └── source/
@@ -76,5 +76,5 @@ push main / 手动触发 → conda `blog_dev` + `npm ci` → `hexo generate`（u
 - **文件名编码**：文章多为中文文件名，Windows 终端操作前先 `[Console]::OutputEncoding=[Text.Encoding]::UTF8`；git 配置已处理，勿重命名成 ASCII。
 - **图片资源**：统一放 `source/assets/`（哈希文件名），站内引用一律用相对路径 `/assets/...`；**禁止**新增对 `raw.little-train.com`（OSS 图床，已废弃）或其他对象存储的引用。
 - **域名/部署变更**：站点 canonical 域名只写在 `_config.yml` 的 `url` 一处，`source/CNAME`（little-train.com / www）与之保持一致即可；不再存在 workflow 内替换 url 的逻辑。改域名需同步这两处 + DNS 指向 GitHub Pages + 重生成 `source/_data/` 下的 sitemap/robots。
-- **SEO**：sitemap 数据在 `source/_data/`，由 `python/sitemaps.py` 维护；发布后可用 `python/push_*_seo.py` 主动推送（需相应凭证）。
+- **SEO**：sitemap 数据在 `source/_data/`，由 `python/sitemaps.py` 维护；发布后可用 `python/push_google_seo.py` / `python/push_bing_index_now.py` 主动推送（需相应凭证）；百度侧已随国内托管退役移除。
 - **依赖升级**：优先走 Dependabot PR（hexo / hexo-theme-butterfly 等），合并后本地 `npm ci`；主题小版本升级后留意 `_config.butterfly.yml` 是否有新增/废弃配置项。
